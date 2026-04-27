@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 7 Meses 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo inspirado na psicologia das cores: roxo para calma e romance [1, 6] */
+        :root {
+            --lavanda: #e6e6fa;
+            --lilas: #d8bfd8;
+            --roxo-claro: #c8a2c8;
+            --texto: #4b0082;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Fundo com gradiente suave inspirado em designs modernos [2, 3] */
+            background: linear-gradient(135deg, var(--lavanda), var(--roxo-claro));
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        p.mensagem {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out 1s forwards;
+        }
+
+        button {
+            background-color: var(--texto);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #310054;
+        }
+
+        /* Área do Karaokê */
+        #karaoke-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(230, 230, 250, 0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        #letra {
+            font-size: 1.8rem;
+            font-weight: 400;
+            padding: 0 20px;
+            min-height: 3em;
+        }
+
+        /* Animações de entrada suaves [7] */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Efeito de digitação */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--texto);
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="inicio">
+        <h1>Feliz 7 meses 💖</h1>
+        <!-- Mensagem inspirada nas fontes [4, 5] -->
+        <p class="mensagem">
+            Eu poderia escrever mil coisas…
+            mas no fim, tudo sempre me leva a você.
+            Feliz 7 meses, eu te amo, Júnior 💖”
+        </p>
+        <button onclick="iniciar()">Começar</button>
+    </div>
+
+    <div id="karaoke-container">
+        <div id="letra"></div>
+    </div>
+
+    <audio id="musica" src="musica.mp3"></audio>
+
+    <script>
+        const frases = [
+            "Pra falar do amor de verdade",
+            "Vou começar pela melhor metade",
+            "Te mostrar tudo de bom que tenho",
+            "E se for preciso eu desenho...",
+            "(Que eu amo você, que eu quero você)",
+            "A outra metade é defeito",
+            "Você vai saber de qualquer jeito",
+            "Anjo ou animal, suave ou fatal",
+            "O que de um grande amor se espera",
+            "É que tenha fogo",
+            "Que domine o pensamento",
+            "E traga sentido novo",
+            "Que tenha paixão, desejo",
+            "Que tenha abraço e beijo",
+            "E seja a melhor sensação",
+            "Que preencha a vida vazia",
+            "Manda embora a agonia",
+            "E que traga paz pro coração",
+            "Yeah yeah",
+            "Que preencha a vida vazia",
+            "Manda embora a agonia",
+            "E que é dono do meu coração",
+            "É você... 💜"
+        ];
+
+        const audio = document.getElementById('musica');
+        const letraDiv = document.getElementById('letra');
+        const inicioDiv = document.getElementById('inicio');
+        const containerKaraoke = document.getElementById('karaoke-container');
+
+        function digitar(texto, callback) {
+            letraDiv.innerHTML = "";
+            let i = 0;
+            const velocidade = 80; // milissegundos por letra
+
+            function proximaLetra() {
+                if (i < texto.length) {
+                    letraDiv.innerHTML += texto.charAt(i);
+                    i++;
+                    setTimeout(proximaLetra, velocidade);
+                } else if (callback) {
+                    setTimeout(callback, 2000); // Tempo de espera entre as frases
+                }
+            }
+            proximaLetra();
+        }
+
+        function iniciar() {
+            inicioDiv.style.display = 'none';
+            containerKaraoke.style.display = 'flex';
+            audio.play();
+
+            let indice = 0;
+            function mostrarProxima() {
+                if (indice < frases.length) {
+                    digitar(frases[indice], () => {
+                        indice++;
+                        mostrarProxima();
+                    });
+                } else {
+                    letraDiv.innerHTML = "eu te amo para sempre! ✨";
+                }
+            }
+            mostrarProxima();
+        }
+    </script>
+</body>
+</html>
